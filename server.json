@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ErikBahena/signalgrid-mcp",
+  "title": "SignalGrid B2B Data & Hiring Signals",
+  "description": "Live ATS jobs & hiring signals (590+ companies), web-to-Markdown + contacts + AEO, & email hygiene.",
+  "version": "1.0.0",
+  "websiteUrl": "https://signalgrid-api.vercel.app",
+  "repository": {
+    "url": "https://github.com/ErikBahena/signalgrid-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://signalgrid-api.vercel.app/api/mcp"
+    }
+  ]
+}
