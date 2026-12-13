@@ -18,7 +18,8 @@ jobs:
           const BASE = "https://signalgrid-api.vercel.app";
           (async () => {
             const health = await fetch(`${BASE}/api/health`).then(r => r.json());
-            if (!health.ok || health.directory.verifiedCompanies < 500) throw new Error("Health check failed");
+            const compCount = health.verifiedCompanies ?? health.directory?.verifiedCompanies ?? 0;
+            if (!health.ok || compCount < 900) throw new Error("Health check failed: " + JSON.stringify(health));
 
             const mcpInit = await fetch(`${BASE}/api/mcp`, {
               method: "POST",
@@ -32,7 +33,10 @@ jobs:
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} })
             }).then(r => r.json());
-            if ((mcpTools.result?.tools?.length || 0) < 4) throw new Error("MCP tools/list failed");
+            if ((mcpTools.result?.tools?.length || 0) < 8) throw new Error("MCP tools/list failed");
+
+            const techRes = await fetch(`${BASE}/api/v1/tech-stack?domain=stripe.com`).then(r => r.json());
+            if (!techRes.result?.hasMcpDnsRecord) throw new Error("DNS tech-stack check failed");
 
             const emailRes = await fetch(`${BASE}/api/v1/verify-email`, {
               method: "POST",
@@ -41,8 +45,8 @@ jobs:
             }).then(r => r.json());
             if (emailRes.meta?.deliverable !== 1 || emailRes.meta?.undeliverable !== 1) throw new Error("Email check failed");
 
-            console.log("ALL LIVE SIGNALGRID CHECKS PASSED!", {
-              companies: health.directory.verifiedCompanies,
+            console.log("ALL LIVE SIGNALGRID v2.1 CHECKS PASSED!", {
+              companies: compCount,
               tools: mcpTools.result.tools.map(t => t.name)
             });
           })();
