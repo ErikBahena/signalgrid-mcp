@@ -1,0 +1,49 @@
+name: Live API & MCP Health Check
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify SignalGrid Production API & MCP Server
+        run: |
+          set -euo pipefail
+          node -e '
+          const BASE = "https://signalgrid-api.vercel.app";
+          (async () => {
+            const health = await fetch(`${BASE}/api/health`).then(r => r.json());
+            if (!health.ok || health.directory.verifiedCompanies < 500) throw new Error("Health check failed");
+
+            const mcpInit = await fetch(`${BASE}/api/mcp`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: {} })
+            }).then(r => r.json());
+            if (mcpInit.result?.serverInfo?.name !== "signalgrid-mcp") throw new Error("MCP initialize failed");
+
+            const mcpTools = await fetch(`${BASE}/api/mcp`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} })
+            }).then(r => r.json());
+            if ((mcpTools.result?.tools?.length || 0) < 4) throw new Error("MCP tools/list failed");
+
+            const emailRes = await fetch(`${BASE}/api/v1/verify-email`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ emails: ["patrick@stripe.com", "test@mailinator.com"] })
+            }).then(r => r.json());
+            if (emailRes.meta?.deliverable !== 1 || emailRes.meta?.undeliverable !== 1) throw new Error("Email check failed");
+
+            console.log("ALL LIVE SIGNALGRID CHECKS PASSED!", {
+              companies: health.directory.verifiedCompanies,
+              tools: mcpTools.result.tools.map(t => t.name)
+            });
+          })();
+          '
