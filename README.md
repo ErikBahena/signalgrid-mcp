@@ -34,8 +34,11 @@ node bin/signalgrid-mcp.mjs
 
 ---
 
-## Live Shareable B2B Dossiers, Playground & Pricing
+## Live Shareable B2B Dossiers, 2026 Benchmark & Comparisons
 - **Web App & v2.0 Sandbox:** https://signalgrid-api.vercel.app
+- **December 2026 AI, SaaS Stack & ATS Benchmark (N=100 Top Tech Domains + 938 Boards):** https://signalgrid-api.vercel.app/research/2026-ai-saas-hiring-benchmark
+- **2026 Comparisons:** [vs TheirStack](https://signalgrid-api.vercel.app/compare/theirstack-alternative) · [vs BuiltWith](https://signalgrid-api.vercel.app/compare/builtwith-alternative) · [vs Clearbit/Clay](https://signalgrid-api.vercel.app/compare/clearbit-clay-alternative) · [vs Firecrawl](https://signalgrid-api.vercel.app/compare/firecrawl-alternative) · [vs NeverBounce](https://signalgrid-api.vercel.app/compare/neverbounce-zerobounce-alternative)
+- **Complete AI Docs & Agent Discovery:** [`/llms-full.txt`](https://signalgrid-api.vercel.app/llms-full.txt) · [`/.well-known/agent.json`](https://signalgrid-api.vercel.app/.well-known/agent.json) · [`/.well-known/mcp/server-card.json`](https://signalgrid-api.vercel.app/.well-known/mcp/server-card.json)
 - **Live Shareable 360° Dossiers:** [Stripe](https://signalgrid-api.vercel.app/dossier/stripe.com) · [Linear](https://signalgrid-api.vercel.app/dossier/linear.app) · [Ramp](https://signalgrid-api.vercel.app/dossier/ramp.com) · [OpenAI](https://signalgrid-api.vercel.app/dossier/openai.com) · [Figma](https://signalgrid-api.vercel.app/dossier/figma.com)
 - **Pay-Per-Event Apify Store Actors (Live Now):**
   - [ATS Jobs & B2B Hiring Signals](https://apify.com/erikjbahena/ats-jobs-hiring-signals) — `$0.90 / 1,000 jobs` & `$0.004 / company signal`
