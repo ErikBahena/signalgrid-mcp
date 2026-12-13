@@ -2,14 +2,16 @@
 
 [![SignalGrid MCP connector](https://glama.ai/mcp/connectors/io.github.ErikBahena/signalgrid-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.ErikBahena/signalgrid-mcp) [![mcptry 100/100](https://mcptry.com/badge/io.github.ErikBahena/signalgrid-mcp)](https://mcptry.com/servers/io.github.ErikBahena/signalgrid-mcp)
 
-**Zero-proxy Remote MCP Server (`100/100` verified on mcptry), REST API, and n8n workflow kit** giving AI agents (Claude, Cursor, Windsurf, OpenAI Agents) and automation pipelines instant access to **6 live tools, 2 MCP resources, and 3 MCP prompts**:
+**Zero-proxy Remote MCP Server (`100/100` verified on mcptry), REST API, TS/Python SDKs, and 6 n8n workflow templates** giving AI agents (Claude, Cursor, Windsurf, OpenAI Agents) and automation pipelines instant access to **8 live tools, 3 MCP resources, and 4 MCP prompts**:
 
-1. **`get_company_dossier`** *(NEW in v2.0)* — One-call 360° B2B Account Intelligence for any domain: combines live DNS TXT/SPF/MX internal SaaS stack discovery, auto-discovered 7-ATS hiring velocity & salary bands, website contacts & AEO audit, live-verified emails, and a `0–100` `buyingIntentScore` with outbound angles.
-2. **`inspect_domain_saas_stack`** *(NEW in v2.0)* — Sub-100ms zero-proxy DNS TXT/SPF/MX/DMARC/NS technographics uncovering internal enterprise SaaS vendors invisible to HTML scrapers (`OpenAI Enterprise`, `Anthropic Claude Enterprise`, `Cursor Enterprise`, `Slack`, `Notion`, `Atlassian`, `Rippling`, `Okta`, `HubSpot`, `Salesforce`, `DocuSign`, `LaunchDarkly`, `MongoDB Atlas`, `v=MCPv1`).
-3. **`search_ats_jobs`** — Live, non-ghost job postings across **938 verified active tech, AI & SaaS companies** (51,335+ live roles) via all **7 official public ATS APIs** (Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee, Pinpoint) with global recency sorting, parsed salaries, remote flags, seniority, and skills.
-4. **`get_company_hiring_signals`** — Company-level B2B buying-intent intelligence: open headcount, 7-day & 30-day hiring velocity, AI/Sales/Engineering/Security hiring flags, remote share %, average salary bands, and a `0–100` `signalScore`.
-5. **`extract_website_markdown_and_contacts`** — Ultra-fast HTTP-first website crawler returning boilerplate-stripped LLM Markdown, optional RAG chunks, categorized emails, phones, social links, hardened frontend technologies, and AI-search/AEO audits (`llms.txt`, `robots.txt` AI crawlers, JSON-LD).
-6. **`validate_email_deliverability`** — Bulk email hygiene with RFC syntax, typo corrections, **11,098 disposable/burner domains**, live DNS MX/SPF/DMARC, exact ESP & enterprise security gateway detection (Google Workspace, Microsoft 365, Proofpoint, Mimecast).
+1. **`get_company_dossier`** — One-call 360° B2B Account Intelligence: live DNS TXT/SPF/MX/CAA internal SaaS stack (130+ vendors), auto-discovered 7-ATS hiring velocity & salary bands, website contacts & AEO audit, live-verified emails, and `0–100` `buyingIntentScore`.
+2. **`compare_companies`** *(NEW in v2.1)* — Live head-to-head competitive battlecard across 2–5 company domains: side-by-side hiring velocity, disclosed salaries, shared vs unique internal DNS SaaS stacks, AEO scores, and winner-by-metric highlights.
+3. **`find_b2b_leads`** *(NEW in v2.1)* — ICP B2B Lead Finder: filters 938+ verified boards by live role keyword, industry, salary floor, workplace type, AND live DNS internal SaaS stack (`requireTech`), returning ranked accounts with `0–100` `leadScore`.
+4. **`inspect_domain_saas_stack`** — Sub-100ms zero-proxy DNS TXT/SPF/MX/DMARC/NS/CAA technographics uncovering 130+ internal enterprise SaaS vendors (`OpenAI Enterprise`, `Anthropic Claude Enterprise`, `Cursor Enterprise`, `Slack`, `Notion`, `Atlassian`, `Rippling`, `Okta`, `HubSpot`, `Salesforce`, `DocuSign`, `LaunchDarkly`, `MongoDB Atlas`, `v=MCPv1`).
+5. **`search_ats_jobs`** — Live, non-ghost job postings across **938 verified active tech, AI & SaaS companies** (51,335+ live roles) via all **7 official public ATS APIs** (Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee, Pinpoint).
+6. **`get_company_hiring_signals`** — Company-level B2B buying-intent intelligence: open headcount, 7d/30d velocity, AI/Sales/Engineering/Security hiring flags, remote share %, average salary bands, and `0–100` `signalScore`.
+7. **`extract_website_markdown_and_contacts`** — HTTP-first website-to-LLM Markdown, RAG chunks, categorized emails/phones/socials, hardened frontend technologies, and AI-search/AEO audits.
+8. **`validate_email_deliverability`** — Bulk email hygiene with RFC syntax, typo corrections, **11,098 disposable domains**, live MX/SPF/DMARC, exact ESP & enterprise security gateways (Proofpoint, Mimecast, Barracuda).
 
 ---
 
@@ -61,12 +63,17 @@ Explore SignalGrid's Glama listing at [glama.ai/mcp/connectors/io.github.ErikBah
 
 ---
 
-## Included Free n8n Workflow Templates
-Import any JSON in [`n8n-templates/`](./n8n-templates):
-- [`company-360-dossier-enrichment.json`](./n8n-templates/company-360-dossier-enrichment.json) — One-Call 360° B2B Account Dossier (DNS SaaS + ATS Hiring + AEO + Verified Emails)
-- [`hiring-signals-to-slack-or-sheet.json`](./n8n-templates/hiring-signals-to-slack-or-sheet.json) — Daily B2B Hiring-Intent Radar (high-velocity AI & Sales hirers)
-- [`website-lead-enrichment-pipeline.json`](./n8n-templates/website-lead-enrichment-pipeline.json) — Domain → Contacts + Tech Stack + AEO → EmailGuard Verification
-- [`remote-ai-jobs-digest.json`](./n8n-templates/remote-ai-jobs-digest.json) — Live $150k+ Remote AI & Engineering Jobs Digest
+## Included Free SDKs & 6 n8n Workflow Templates
+- **Zero-Dependency SDKs:** [`sdk/signalgrid.ts`](./sdk/signalgrid.ts) (TypeScript / Node.js) · [`sdk/signalgrid.py`](./sdk/signalgrid.py) (Python stdlib)
+- **Developer Docs Hub:** https://signalgrid-api.vercel.app/docs
+- **Live Battlecards:** [Stripe vs Ramp](https://signalgrid-api.vercel.app/vs/stripe.com/ramp.com) · [OpenAI vs Anthropic](https://signalgrid-api.vercel.app/vs/openai.com/anthropic.com) · [Linear vs Figma](https://signalgrid-api.vercel.app/vs/linear.app/figma.com)
+- **n8n Templates ([`n8n-templates/`](./n8n-templates)):**
+  - [`icp-lead-finder-hiring-plus-dns-stack.json`](./n8n-templates/icp-lead-finder-hiring-plus-dns-stack.json) — ICP Lead Finder (Live 7-ATS Hiring Surge + DNS Internal SaaS Filter)
+  - [`competitor-battlecard-monitor.json`](./n8n-templates/competitor-battlecard-monitor.json) — Automated Competitive Battlecard Monitor (Stripe vs Ramp)
+  - [`company-360-dossier-enrichment.json`](./n8n-templates/company-360-dossier-enrichment.json) — One-Call 360° B2B Account Dossier
+  - [`hiring-signals-to-slack-or-sheet.json`](./n8n-templates/hiring-signals-to-slack-or-sheet.json) — Daily B2B Hiring-Intent Radar
+  - [`website-lead-enrichment-pipeline.json`](./n8n-templates/website-lead-enrichment-pipeline.json) — Domain → Contacts + Tech Stack + AEO → EmailGuard Verification
+  - [`remote-ai-jobs-digest.json`](./n8n-templates/remote-ai-jobs-digest.json) — Live $150k+ Remote AI & Engineering Jobs Digest
 
 ---
 

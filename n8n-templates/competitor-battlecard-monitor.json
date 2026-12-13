@@ -1,0 +1,45 @@
+{
+  "name": "SignalGrid — Automated Competitive Battlecard Monitor (Stripe vs Ramp)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "sg-cmp-1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://signalgrid-api.vercel.app/api/v1/compare",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"domains\":[\"stripe.com\",\"ramp.com\"]}",
+        "options": {}
+      },
+      "id": "sg-cmp-2",
+      "name": "Generate Live Competitive Battlecard",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [470, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const d = $input.first().json;\nreturn [{\n  json: {\n    summary: d.battlecardSummary,\n    winners: d.winnerByMetric,\n    sharedSaasStack: d.sharedSaasStack,\n    uniqueSaasByCompany: d.uniqueSaasByCompany,\n    matrix: d.comparisonMatrix\n  }\n}];"
+      },
+      "id": "sg-cmp-3",
+      "name": "Format Battlecard Brief",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [730, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": { "main": [[{ "node": "Generate Live Competitive Battlecard", "type": "main", "index": 0 }]] },
+    "Generate Live Competitive Battlecard": { "main": [[{ "node": "Format Battlecard Brief", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "tags": [{ "name": "Competitive Intelligence" }, { "name": "SignalGrid" }]
+}

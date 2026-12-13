@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.ErikBahena/signalgrid-mcp",
   "title": "SignalGrid B2B Data & Hiring Signals",
-  "description": "360° B2B dossiers, DNS SaaS stack, 7-ATS jobs (938+ boards), web Markdown & email hygiene.",
-  "version": "2.0.0",
+  "description": "360° B2B dossiers, battlecards, ICP lead finder, DNS SaaS stack, 7-ATS jobs & email hygiene.",
+  "version": "2.1.0",
   "websiteUrl": "https://signalgrid-api.vercel.app",
   "icons": [
     {

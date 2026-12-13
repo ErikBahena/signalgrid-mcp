@@ -1,0 +1,45 @@
+{
+  "name": "SignalGrid — ICP B2B Lead Finder (Live 7-ATS Hiring Surge + DNS Internal SaaS Filter)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "sg-lead-1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://signalgrid-api.vercel.app/api/v1/leads",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"query\":\"AI Engineer OR Machine Learning\",\"requireTech\":[\"OpenAI\"],\"minOpenRoles\":10,\"enrichDnsStack\":true,\"maxResults\":8}",
+        "options": {}
+      },
+      "id": "sg-lead-2",
+      "name": "Find High-Intent ICP Accounts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [470, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.first().json.results || [];\nreturn rows.map(r => ({\n  json: {\n    company: r.companyName,\n    domain: r.domain,\n    leadScore: r.leadScore,\n    matchingRoles: r.matchingRoles,\n    totalOpenRoles: r.totalOpenRoles,\n    postedLast7d: r.postedLast7Days,\n    aiVendors: r.aiVendors,\n    emailProvider: r.emailProvider,\n    dossierUrl: r.dossierUrl\n  }\n}));"
+      },
+      "id": "sg-lead-3",
+      "name": "Split Ranked Accounts for CRM / Slack",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [730, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": { "main": [[{ "node": "Find High-Intent ICP Accounts", "type": "main", "index": 0 }]] },
+    "Find High-Intent ICP Accounts": { "main": [[{ "node": "Split Ranked Accounts for CRM / Slack", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "tags": [{ "name": "Lead Generation" }, { "name": "B2B" }, { "name": "SignalGrid" }]
+}
