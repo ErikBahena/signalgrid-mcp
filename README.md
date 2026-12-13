@@ -1,6 +1,6 @@
 # SignalGrid MCP Server & B2B Intelligence API
 
-[![SignalGrid MCP connector](https://glama.ai/mcp/connectors/io.github.ErikBahena/signalgrid-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.ErikBahena/signalgrid-mcp)
+[![SignalGrid MCP connector](https://glama.ai/mcp/connectors/io.github.ErikBahena/signalgrid-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.ErikBahena/signalgrid-mcp) [![mcptry](https://mcptry.com/badge/io.github.ErikBahena/signalgrid-mcp)](https://mcptry.com/servers/io.github.ErikBahena/signalgrid-mcp)
 
 **Zero-proxy Remote MCP Server, REST API, and n8n workflow kit** giving AI agents (Claude, Cursor, Windsurf, OpenAI Agents) and automation pipelines instant access to:
 
