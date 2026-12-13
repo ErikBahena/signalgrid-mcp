@@ -17,6 +17,8 @@
   <a href="https://signalgrid-api.vercel.app/docs"><img src="https://img.shields.io/badge/Docs-%2Fdocs-10b981?style=flat-square" alt="SignalGrid Docs" /></a>
   <a href="https://signalgrid-api.vercel.app/research/2026-ai-saas-hiring-benchmark"><img src="https://img.shields.io/badge/Dec%202026%20Benchmark-N%3D100%20%2B%20938%20Boards-06b6d4?style=flat-square" alt="Dec 2026 Benchmark" /></a>
 </p>
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-erikbahena-signalgrid-mcp-ba76e712/badge.svg)](https://www.tensorblock.co/mcp/servers/github-erikbahena-signalgrid-mcp-ba76e712)
+
 
 **Zero-proxy Remote MCP Server (`100/100` verified on mcptry), REST API, TS/Python SDKs, and 6 n8n workflow templates** giving AI agents (Claude, Cursor, Windsurf, OpenAI Agents) and automation pipelines instant access to **8 live tools, 3 MCP resources, and 4 MCP prompts**:
 
