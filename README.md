@@ -39,8 +39,12 @@ Explore SignalGrid's Glama listing at [glama.ai/mcp/connectors/io.github.ErikBah
 
 ---
 
-## Live Interactive Playground & Pricing
+## Live Interactive Playground, Apify Store & Pricing
 - **Web App & Live Sandbox:** https://signalgrid-api.vercel.app
+- **Pay-Per-Event Apify Store Actors (Live Now):**
+  - [ATS Jobs & B2B Hiring Signals](https://apify.com/erikjbahena/ats-jobs-hiring-signals) — `$0.90 / 1,000 jobs` & `$0.004 / company signal`
+  - [Fast LLM Website Markdown, Contacts, Tech & AEO](https://apify.com/erikjbahena/fast-llm-markdown-contacts) — `$0.80 / 1,000 pages`
+  - [Bulk Email Deliverability & Hygiene Validator](https://apify.com/erikjbahena/bulk-email-deliverability) — `$0.50 / 1,000 emails`
 - **REST Endpoints:**
   - `POST https://signalgrid-api.vercel.app/api/v1/jobs`
   - `POST https://signalgrid-api.vercel.app/api/v1/extract`
