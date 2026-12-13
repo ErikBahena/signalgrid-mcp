@@ -2,7 +2,7 @@
 
 **Zero-proxy Remote MCP Server, REST API, and n8n workflow kit** giving AI agents (Claude, Cursor, Windsurf, OpenAI Agents) and automation pipelines instant access to:
 
-1. **`search_ats_jobs`** — Live, non-ghost job postings across **590+ verified active tech, AI & SaaS companies** (30,000+ live roles) via official public ATS APIs (Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee, Pinpoint) with parsed salaries, remote flags, seniority, and skills.
+1. **`search_ats_jobs`** — Live, non-ghost job postings across **739 verified active tech, AI & SaaS companies** (36,799+ live roles) via official public ATS APIs (Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee, Pinpoint) with parsed salaries, remote flags, seniority, and skills.
 2. **`get_company_hiring_signals`** — Company-level B2B buying-intent intelligence: open headcount, 7-day & 30-day hiring velocity, AI/Sales/Engineering/Security hiring flags, remote share %, average salary bands, and a `0–100` `signalScore`.
 3. **`extract_website_markdown_and_contacts`** — Ultra-fast HTTP-first website crawler returning boilerplate-stripped LLM Markdown, optional RAG chunks, categorized emails, phones, social links, 65+ tech-stack fingerprints, and AI-search/AEO audits (`llms.txt`, `robots.txt` AI crawlers, JSON-LD).
 4. **`validate_email_deliverability`** — Bulk email hygiene with RFC syntax, typo corrections, **11,098 disposable/burner domains**, live DNS MX/SPF/DMARC, exact ESP & enterprise security gateway detection (Google Workspace, Microsoft 365, Proofpoint, Mimecast).
