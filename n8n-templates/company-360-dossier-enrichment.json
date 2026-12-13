@@ -1,0 +1,45 @@
+{
+  "name": "SignalGrid — 360° B2B Account Dossier (DNS SaaS Stack + ATS Hiring + AEO + Verified Emails)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "sg-manual-1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://signalgrid-api.vercel.app/api/v1/dossier",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"domain\":\"stripe.com\",\"includeMarkdown\":false,\"maxJobs\":8,\"verifyDiscoveredEmails\":true}",
+        "options": {}
+      },
+      "id": "sg-dossier-2",
+      "name": "Fetch 360° B2B Company Dossier",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const d = $input.first().json;\nreturn [{\n  json: {\n    company: d.company?.name,\n    domain: d.company?.domain,\n    buyingIntentScore: d.intelligence?.buyingIntentScore,\n    buyingIntentGrade: d.intelligence?.buyingIntentGrade,\n    aiAdoptionLevel: d.intelligence?.aiAdoptionLevel,\n    internalSaasStack: (d.saasStack?.internalDnsVendors || []).map(v => v.name),\n    openRoles: d.hiring?.signal?.totalOpenRoles || 0,\n    rolesLast7d: d.hiring?.signal?.postedLast7Days || 0,\n    aeoScore: d.website?.aeoScore,\n    outboundAngles: d.intelligence?.outboundAngles,\n    verifiedEmails: d.contacts?.verifiedEmails || [],\n    shareableReport: `https://signalgrid-api.vercel.app/dossier/${d.company?.domain}`\n  }\n}];"
+      },
+      "id": "sg-format-3",
+      "name": "Format Outbound Account Brief",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [720, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": { "main": [[{ "node": "Fetch 360° B2B Company Dossier", "type": "main", "index": 0 }]] },
+    "Fetch 360° B2B Company Dossier": { "main": [[{ "node": "Format Outbound Account Brief", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "tags": [{ "name": "B2B Enrichment" }, { "name": "Sales" }, { "name": "SignalGrid" }]
+}

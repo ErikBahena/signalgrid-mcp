@@ -1,7 +1,7 @@
 {
   "name": "signalgrid-mcp",
-  "version": "1.0.0",
-  "description": "Remote MCP Server & n8n Templates for Live ATS Jobs & B2B Hiring Signals (590+ companies), Fast LLM Website Markdown + Contacts + AEO, and Bulk Email Deliverability Hygiene.",
+  "version": "2.0.0",
+  "description": "Remote MCP Server v2.0 & n8n Templates for 360° B2B Company Dossiers, DNS TXT Internal SaaS Stack, 7-ATS Jobs & Hiring Signals (938+ companies), Fast LLM Markdown + AEO, and Bulk Email Deliverability.",
   "type": "module",
   "bin": {
     "signalgrid-mcp": "./bin/signalgrid-mcp.mjs"
