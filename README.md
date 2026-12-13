@@ -1,5 +1,7 @@
 # SignalGrid MCP Server & B2B Intelligence API
 
+[![SignalGrid MCP connector](https://glama.ai/mcp/connectors/io.github.ErikBahena/signalgrid-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.ErikBahena/signalgrid-mcp)
+
 **Zero-proxy Remote MCP Server, REST API, and n8n workflow kit** giving AI agents (Claude, Cursor, Windsurf, OpenAI Agents) and automation pipelines instant access to:
 
 1. **`search_ats_jobs`** — Live, non-ghost job postings across **739 verified active tech, AI & SaaS companies** (36,799+ live roles) via official public ATS APIs (Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee, Pinpoint) with parsed salaries, remote flags, seniority, and skills.
@@ -27,6 +29,13 @@ Add this directly to **Claude Desktop**, **Cursor (`.cursor/mcp.json`)**, **Wind
 ```bash
 node bin/signalgrid-mcp.mjs
 ```
+
+---
+
+## Inspect & Test Online on Glama
+Explore SignalGrid's Glama listing at [glama.ai/mcp/connectors/io.github.ErikBahena/signalgrid-mcp](https://glama.ai/mcp/connectors/io.github.ErikBahena/signalgrid-mcp) to:
+- Browse all 4 live tool definitions and inspect the independent tool definition quality score
+- Test live tool calls online directly via [MCP Inspector](https://glama.ai/mcp/inspector) before connecting your client
 
 ---
 
