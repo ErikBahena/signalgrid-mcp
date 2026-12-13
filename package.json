@@ -1,0 +1,27 @@
+{
+  "name": "signalgrid-mcp",
+  "version": "1.0.0",
+  "description": "Remote MCP Server & n8n Templates for Live ATS Jobs & B2B Hiring Signals (590+ companies), Fast LLM Website Markdown + Contacts + AEO, and Bulk Email Deliverability Hygiene.",
+  "type": "module",
+  "bin": {
+    "signalgrid-mcp": "./bin/signalgrid-mcp.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ats-jobs",
+    "hiring-signals",
+    "greenhouse",
+    "ashby",
+    "lever",
+    "web-to-markdown",
+    "email-verifier",
+    "n8n",
+    "b2b-leads"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ErikBahena/signalgrid-mcp"
+  }
+}
