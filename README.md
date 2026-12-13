@@ -34,6 +34,13 @@ node bin/signalgrid-mcp.mjs
 
 ---
 
+## Inspect & Test Online on Glama
+Explore SignalGrid's Glama listing at [glama.ai/mcp/connectors/io.github.ErikBahena/signalgrid-mcp](https://glama.ai/mcp/connectors/io.github.ErikBahena/signalgrid-mcp) to:
+- browse the server's 6 live tools and inspect its independent quality score
+- test the server online directly using [MCP Inspector](https://glama.ai/mcp/inspector)
+
+---
+
 ## Live Shareable B2B Dossiers, 2026 Benchmark & Comparisons
 - **Web App & v2.0 Sandbox:** https://signalgrid-api.vercel.app
 - **December 2026 AI, SaaS Stack & ATS Benchmark (N=100 Top Tech Domains + 938 Boards):** https://signalgrid-api.vercel.app/research/2026-ai-saas-hiring-benchmark
