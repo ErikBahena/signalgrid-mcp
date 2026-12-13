@@ -1,6 +1,22 @@
-# SignalGrid v2.0 — Zero-Proxy B2B Intelligence MCP Server & API
+<p align="center">
+  <a href="https://signalgrid-api.vercel.app">
+    <img src="https://signalgrid-api.vercel.app/icon.svg" alt="SignalGrid Precision Telemetry Mark" width="76" height="76" />
+  </a>
+</p>
 
-[![SignalGrid MCP connector](https://glama.ai/mcp/connectors/io.github.ErikBahena/signalgrid-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.ErikBahena/signalgrid-mcp) [![mcptry 100/100](https://mcptry.com/badge/io.github.ErikBahena/signalgrid-mcp)](https://mcptry.com/servers/io.github.ErikBahena/signalgrid-mcp)
+<h1 align="center">SignalGrid v2.1 — Zero-Proxy B2B Intelligence MCP Server &amp; API</h1>
+
+<p align="center">
+  <strong>See the Real Stack Behind Every B2B Company.</strong><br/>
+  Authoritative DNS TXT Internal SaaS · 7 Official ATS Feeds (938+ Boards) · Clean LLM Markdown &amp; AEO · Bulk Email Hygiene
+</p>
+
+<p align="center">
+  <a href="https://mcptry.com/servers/io.github.ErikBahena/signalgrid-mcp"><img src="https://mcptry.com/badge/io.github.ErikBahena/signalgrid-mcp" alt="mcptry 100/100" /></a>
+  <a href="https://glama.ai/mcp/connectors/io.github.ErikBahena/signalgrid-mcp"><img src="https://glama.ai/mcp/connectors/io.github.ErikBahena/signalgrid-mcp/badges/score.svg" alt="SignalGrid MCP connector on Glama" /></a>
+  <a href="https://signalgrid-api.vercel.app/docs"><img src="https://img.shields.io/badge/Docs-%2Fdocs-10b981?style=flat-square" alt="SignalGrid Docs" /></a>
+  <a href="https://signalgrid-api.vercel.app/research/2026-ai-saas-hiring-benchmark"><img src="https://img.shields.io/badge/Dec%202026%20Benchmark-N%3D100%20%2B%20938%20Boards-06b6d4?style=flat-square" alt="Dec 2026 Benchmark" /></a>
+</p>
 
 **Zero-proxy Remote MCP Server (`100/100` verified on mcptry), REST API, TS/Python SDKs, and 6 n8n workflow templates** giving AI agents (Claude, Cursor, Windsurf, OpenAI Agents) and automation pipelines instant access to **8 live tools, 3 MCP resources, and 4 MCP prompts**:
 
@@ -38,13 +54,15 @@ node bin/signalgrid-mcp.mjs
 
 ## Inspect & Test Online on Glama
 Explore SignalGrid's Glama listing at [glama.ai/mcp/connectors/io.github.ErikBahena/signalgrid-mcp](https://glama.ai/mcp/connectors/io.github.ErikBahena/signalgrid-mcp) to:
-- browse the server's 6 live tools and inspect its independent quality score
+- browse the server's 8 live tools, 3 resources, and 4 prompts and inspect its independent quality score
 - test the server online directly using [MCP Inspector](https://glama.ai/mcp/inspector)
 
 ---
 
 ## Live Shareable B2B Dossiers, 2026 Benchmark & Comparisons
-- **Web App & v2.0 Sandbox:** https://signalgrid-api.vercel.app
+- **Web App, Hero Telemetry X-Ray & v2.1 Sandbox:** https://signalgrid-api.vercel.app
+- **API Reference & Zero-Dep TypeScript/Python SDKs:** https://signalgrid-api.vercel.app/docs
+- **Head-to-Head Battlecards:** [Stripe vs Ramp](https://signalgrid-api.vercel.app/vs/stripe.com/ramp.com) · [OpenAI vs Anthropic](https://signalgrid-api.vercel.app/vs/openai.com/anthropic.com) · [Linear vs Figma](https://signalgrid-api.vercel.app/vs/linear.app/figma.com)
 - **December 2026 AI, SaaS Stack & ATS Benchmark (N=100 Top Tech Domains + 938 Boards):** https://signalgrid-api.vercel.app/research/2026-ai-saas-hiring-benchmark
 - **2026 Comparisons:** [vs TheirStack](https://signalgrid-api.vercel.app/compare/theirstack-alternative) · [vs BuiltWith](https://signalgrid-api.vercel.app/compare/builtwith-alternative) · [vs Clearbit/Clay](https://signalgrid-api.vercel.app/compare/clearbit-clay-alternative) · [vs Firecrawl](https://signalgrid-api.vercel.app/compare/firecrawl-alternative) · [vs NeverBounce](https://signalgrid-api.vercel.app/compare/neverbounce-zerobounce-alternative)
 - **Complete AI Docs & Agent Discovery:** [`/llms-full.txt`](https://signalgrid-api.vercel.app/llms-full.txt) · [`/.well-known/agent.json`](https://signalgrid-api.vercel.app/.well-known/agent.json) · [`/.well-known/mcp/server-card.json`](https://signalgrid-api.vercel.app/.well-known/mcp/server-card.json)
