@@ -16,7 +16,7 @@
     },
     {
       "parameters": {
-        "content": "## EmailGuard Verification Output\n\nEach verified email returns:\n- `verdict` (`deliverable`, `risky`, `undeliverable`)\n- `qualityScore` (`0–100`)\n- `esp` (Google Workspace, Microsoft 365, Proofpoint, Mimecast)\n- `isDisposable`, `isRoleAccount`, `hasMx`, `hasDmarc`\n\nFilter on `verdict === 'deliverable'` before sending to Instantly, Smartlead, or HubSpot.",
+        "content": "## EmailGuard Verification Output\n\nEach verified email returns:\n- `verdict` (`deliverable`, `risky`, `undeliverable`) & `safeToSend`\n- `score` (`0–100`)\n- `provider` (Google Workspace, Microsoft 365) & `securityGateway` (Proofpoint, Mimecast)\n- `isDisposable`, `isRoleAccount`, `hasMx`, `hasDmarc`\n\nFilter on `safeToSend === true` before sending to Instantly, Smartlead, or HubSpot.",
         "height": 240,
         "width": 380,
         "color": 5
