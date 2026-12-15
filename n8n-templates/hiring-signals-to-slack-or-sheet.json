@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Daily B2B Hiring-Intent Signals Radar (SignalGrid)\n\nMonitors **938+ verified active tech, AI & SaaS ATS boards** daily across Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee, and Pinpoint to surface accounts with real hiring surges (zero ghost listings).\n\n### Quick Setup\n1. Works out of the box on the free SignalGrid sandbox (`maxResults` capped at 25 without a key).\n2. Customize the `query` filter in **Fetch Live ATS Hiring Signals** (e.g., `\"AI OR Sales OR Account Executive\"` or `\"Security OR SOC2\"`).\n3. *(Optional)* Set `SIGNALGRID_API_KEY` in n8n Environment Variables (`sg_dev_*` or `sg_live_*`) to scan larger batches without hourly throttling.\n4. Connect **Filter High-Intent Buyers** to Slack, HubSpot, Clay webhook, or Google Sheets.",
+        "content": "## Daily B2B Hiring-Intent Signals Radar (SignalGrid)\n\nMonitors **938+ verified active tech, AI & SaaS ATS boards** daily across Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee, and Pinpoint to surface accounts with real hiring surges (zero ghost listings).\n\n### Quick Setup\n1. Works out of the box on the free SignalGrid sandbox (`maxResults` capped at 25 without a key).\n2. Customize the `query` filter in **Fetch Live ATS Hiring Signals** (e.g., `\"AI OR Sales OR Account Executive\"` or `\"Security OR SOC2\"`).\n3. *(Optional)* Set `SIGNALGRID_API_KEY` in n8n Environment Variables (free developer key or Pro API key) to scan larger batches without hourly throttling.\n4. Connect **Filter High-Intent Buyers** to Slack, HubSpot, Clay webhook, or Google Sheets.",
         "height": 330,
         "width": 440,
         "color": 4
