@@ -4,11 +4,11 @@
   </a>
 </p>
 
-<h1 align="center">SignalGrid v2.1 — Zero-Proxy B2B Intelligence MCP Server &amp; API</h1>
+<h1 align="center">SignalGrid v2.2 — Zero-Proxy B2B Intelligence MCP Server, Radar &amp; API</h1>
 
 <p align="center">
-  <strong>See the Real Stack Behind Every B2B Company.</strong><br/>
-  Authoritative DNS TXT Internal SaaS · 7 Official ATS Feeds (938+ Boards) · Clean LLM Markdown &amp; AEO · Bulk Email Hygiene
+  <strong>See the Real Production Stack &amp; Hiring Changes Behind Every B2B Company.</strong><br/>
+  DNS X-Ray v3 (Active CNAME/DKIM vs TXT) · 7 Official ATS Feeds (3,527+ Live Boards) · Radar Change Webhooks · Bulk CSV Enricher
 </p>
 
 <p align="center">
@@ -19,16 +19,17 @@
   <a href="https://signalgrid-api.vercel.app/tools/clay-http-enrichment"><img src="https://img.shields.io/badge/Clay%20%26%20n8n-Copy--Paste%20Recipes-10b981?style=flat-square" alt="Clay & n8n Recipes" /></a>
 </p>
 
-**Zero-proxy Remote MCP Server (`100/100` verified on mcptry), REST API, TS/Python SDKs, and 6 n8n workflow templates** giving AI agents (Claude, Cursor, Windsurf, OpenAI Agents) and automation pipelines instant access to **8 live tools, 3 MCP resources, and 4 MCP prompts**:
+**Zero-proxy Remote MCP Server (`100/100` verified on mcptry), REST API, TS/Python SDKs, and 6 n8n workflow templates** giving AI agents (Claude, Cursor, Windsurf, Cline, OpenAI Agents) and automation pipelines instant access to **9 live tools, 3 MCP resources, and 4 MCP prompts**:
 
-1. **`get_company_dossier`** — One-call 360° B2B Account Intelligence: live DNS TXT/SPF/MX/CAA internal SaaS stack (130+ vendors), auto-discovered 7-ATS hiring velocity & salary bands, website contacts & AEO audit, live-verified emails, and `0–100` `buyingIntentScore`.
-2. **`compare_companies`** *(NEW in v2.1)* — Live head-to-head competitive battlecard across 2–5 company domains: side-by-side hiring velocity, disclosed salaries, shared vs unique internal DNS SaaS stacks, AEO scores, and winner-by-metric highlights.
-3. **`find_b2b_leads`** *(NEW in v2.1)* — ICP B2B Lead Finder: filters 938+ verified boards by live role keyword, industry, salary floor, workplace type, AND live DNS internal SaaS stack (`requireTech`), returning ranked accounts with `0–100` `leadScore`.
-4. **`inspect_domain_saas_stack`** — Sub-100ms zero-proxy DNS TXT/SPF/MX/DMARC/NS/CAA technographics uncovering 130+ internal enterprise SaaS vendors (`OpenAI Enterprise`, `Anthropic Claude Enterprise`, `Cursor Enterprise`, `Slack`, `Notion`, `Atlassian`, `Rippling`, `Okta`, `HubSpot`, `Salesforce`, `DocuSign`, `LaunchDarkly`, `MongoDB Atlas`, `v=MCPv1`).
-5. **`search_ats_jobs`** — Live, non-ghost job postings across **938 verified active tech, AI & SaaS companies** (51,335+ live roles) via all **7 official public ATS APIs** (Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee, Pinpoint).
-6. **`get_company_hiring_signals`** — Company-level B2B buying-intent intelligence: open headcount, 7d/30d velocity, AI/Sales/Engineering/Security hiring flags, remote share %, average salary bands, and `0–100` `signalScore`.
-7. **`extract_website_markdown_and_contacts`** — HTTP-first website-to-LLM Markdown, RAG chunks, categorized emails/phones/socials, hardened frontend technologies, and AI-search/AEO audits.
-8. **`validate_email_deliverability`** — Bulk email hygiene with RFC syntax, typo corrections, **11,098 disposable domains**, live MX/SPF/DMARC, exact ESP & enterprise security gateways (Proofpoint, Mimecast, Barracuda).
+1. **`get_company_dossier`** — One-call 360° B2B Account Intelligence: DNS X-Ray v3 active production infra (`CNAME` Trust Centers/Docs/Support + active `DKIM` + `MX`/`SPF`) separated from `TXT` claim tokens, auto-discovered 7-ATS hiring velocity & salaries, website contacts & AEO audit, email infra hygiene, and `0–100` `buyingIntentScore`.
+2. **`detect_company_changes`** *(NEW in v2.2 — Radar Diff)* — Detects new AI/SaaS vendor adoption, Trust Center/DKIM changes, and live ATS hiring surges against stored baselines or caller-supplied snapshots, with Slack/Clay/n8n webhook support at `POST /api/v1/diff`.
+3. **`inspect_domain_saas_stack`** — DNS X-Ray v3 with wildcard-DNS protection: probes root `TXT`/`SPF`/`MX`/`DMARC`/`CAA`, 14 production `CNAME` subdomains (`trust.` Vanta/Drata/SafeBase, `status.`, `docs.`, `help.`, `go.`), 10 active `DKIM` selectors, `BIMI`, and `MTA-STS` — separating `active_infra` from `domain_verification` tokens.
+4. **`compare_companies`** — Live head-to-head competitive battlecard across 2–5 company domains.
+5. **`find_b2b_leads`** — ICP B2B Lead Finder filtering **3,527+ live verified ATS boards** (118,451+ open roles) by role keyword, industry, salary floor, workplace type, AND live DNS internal SaaS stack (`requireTech`).
+6. **`search_ats_jobs`** — Live, non-ghost job postings across **3,527 verified active tech, AI & SaaS companies** via all **7 official public ATS APIs** (Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee, Pinpoint).
+7. **`get_company_hiring_signals`** — Company-level B2B buying-intent intelligence: open headcount, 7d/30d velocity, AI/Sales/Engineering/Security hiring flags, remote share %, average salary bands, and `0–100` `signalScore`.
+8. **`extract_website_markdown_and_contacts`** — HTTP-first website-to-LLM Markdown, RAG chunks, categorized emails/phones/socials, hardened frontend technologies, and AI-search/AEO audits.
+9. **`validate_email_deliverability`** — Sub-100ms email infrastructure & hygiene pre-filter: RFC syntax, typo corrections, **11,098 disposable domains**, live MX/SPF/DMARC, exact ESP & Proofpoint/Mimecast/Barracuda detection *(honestly flags `verdict: "domain_valid"`, `mailboxVerified: false` on serverless where SMTP port 25 is not probed)*.
 
 ---
 
@@ -68,6 +69,8 @@ Explore SignalGrid's Glama listing at [glama.ai/mcp/connectors/io.github.ErikBah
 ## Live Shareable B2B Dossiers, AI Stack Index, Clay Recipes & Comparisons
 - **Web App, Hero Telemetry X-Ray & v2.1 Sandbox:** https://signalgrid-api.vercel.app
 - **Live Enterprise AI Stack Index (637 Tech Companies — Claude vs OpenAI vs Cursor):** https://signalgrid-api.vercel.app/ai-index
+- **SignalGrid Radar — Stack & Hiring Change Detector + Slack/Clay Webhooks:** https://signalgrid-api.vercel.app/radar
+- **Drag-and-Drop Bulk CSV Domain Enricher (DNS X-Ray v3):** https://signalgrid-api.vercel.app/enrich
 - **Clay HTTP API Column & n8n Copy-Paste Recipes:** https://signalgrid-api.vercel.app/tools/clay-http-enrichment
 - **API Reference & Zero-Dep TypeScript/Python SDKs:** https://signalgrid-api.vercel.app/docs
 - **Head-to-Head Battlecards:** [Stripe vs Ramp](https://signalgrid-api.vercel.app/vs/stripe.com/ramp.com) · [OpenAI vs Anthropic](https://signalgrid-api.vercel.app/vs/openai.com/anthropic.com) · [Linear vs Figma](https://signalgrid-api.vercel.app/vs/linear.app/figma.com)
