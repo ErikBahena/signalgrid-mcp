@@ -1,45 +1,83 @@
 {
-  "name": "SignalGrid — Automated Competitive Battlecard Monitor (Stripe vs Ramp)",
+  "name": "SignalGrid — Automated Competitive Battlecard Monitor (Live DNS SaaS + ATS Hiring Diff)",
   "nodes": [
+    {
+      "parameters": {
+        "content": "## Automated Competitive Battlecard Monitor (SignalGrid)\n\nCompare 2 to 5 B2B competitor domains side-by-side in one API call:\n- **Shared vs. Unique Internal SaaS Stack** (via live DNS TXT/SPF/MX/CAA)\n- **Live Open Headcount & 7-Day Hiring Velocity** across 7 official ATS APIs\n- **Disclosed Salary Bands & AEO Readiness Scores**\n- **Winner-by-Metric Matrix** + shareable battlecard URL\n\n### Quick Setup (Zero Config)\n1. Click **Execute Workflow** to compare `stripe.com` vs `ramp.com` on the free public sandbox.\n2. Edit the `domains` array in **Generate Live Competitive Battlecard** (up to 5 domains).\n3. *(Optional)* Replace the Manual Trigger with a weekly **Schedule Trigger** and send the output to a `#competitive-intel` Slack channel. Set `SIGNALGRID_API_KEY` env var for higher limits.",
+        "height": 340,
+        "width": 440,
+        "color": 4
+      },
+      "id": "sg-cmp-note-1",
+      "name": "Sticky Note — Battlecard Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [160, -100]
+    },
+    {
+      "parameters": {
+        "content": "## Downstream Battlecard Fields\n\nConnect **Format Battlecard Brief** to Slack, Notion, or Email:\n- `summary` — executive diff highlights\n- `winners` — leader per metric (intent, hiring, AEO, stack breadth)\n- `sharedSaasStack` — overlapping verified vendors\n- `uniqueSaasByCompany` — differentiators per competitor\n- `shareableBattlecard` — live web link (`/vs/a/b`)",
+        "height": 230,
+        "width": 360,
+        "color": 5
+      },
+      "id": "sg-cmp-note-2",
+      "name": "Sticky Note — Output Schema",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [640, -100]
+    },
     {
       "parameters": {},
       "id": "sg-cmp-1",
-      "name": "Manual Trigger",
+      "name": "Manual Trigger (Run Battlecard)",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
-      "position": [220, 300]
+      "position": [220, 320]
     },
     {
       "parameters": {
         "method": "POST",
         "url": "https://signalgrid-api.vercel.app/api/v1/compare",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" },
+            { "name": "X-API-Key", "value": "={{ $env.SIGNALGRID_API_KEY || \"\" }}" }
+          ]
+        },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\"domains\":[\"stripe.com\",\"ramp.com\"]}",
+        "jsonBody": "{\n  \"domains\": [\"stripe.com\", \"ramp.com\"]\n}",
         "options": {}
       },
       "id": "sg-cmp-2",
       "name": "Generate Live Competitive Battlecard",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [470, 300]
+      "position": [480, 320]
     },
     {
       "parameters": {
-        "jsCode": "const d = $input.first().json;\nreturn [{\n  json: {\n    summary: d.battlecardSummary,\n    winners: d.winnerByMetric,\n    sharedSaasStack: d.sharedSaasStack,\n    uniqueSaasByCompany: d.uniqueSaasByCompany,\n    matrix: d.comparisonMatrix\n  }\n}];"
+        "jsCode": "const d = $input.first().json;\nconst domains = d.domains || ['stripe.com', 'ramp.com'];\nreturn [{\n  json: {\n    summary: d.battlecardSummary,\n    winners: d.winnerByMetric,\n    sharedSaasStack: d.sharedSaasStack,\n    uniqueSaasByCompany: d.uniqueSaasByCompany,\n    matrix: d.comparisonMatrix,\n    shareableBattlecard: domains.length >= 2\n      ? `https://signalgrid-api.vercel.app/vs/${domains[0]}/${domains[1]}`\n      : 'https://signalgrid-api.vercel.app'\n  }\n}];"
       },
       "id": "sg-cmp-3",
       "name": "Format Battlecard Brief",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [730, 300]
+      "position": [760, 320]
     }
   ],
   "connections": {
-    "Manual Trigger": { "main": [[{ "node": "Generate Live Competitive Battlecard", "type": "main", "index": 0 }]] },
-    "Generate Live Competitive Battlecard": { "main": [[{ "node": "Format Battlecard Brief", "type": "main", "index": 0 }]] }
+    "Manual Trigger (Run Battlecard)": {
+      "main": [[{ "node": "Generate Live Competitive Battlecard", "type": "main", "index": 0 }]]
+    },
+    "Generate Live Competitive Battlecard": {
+      "main": [[{ "node": "Format Battlecard Brief", "type": "main", "index": 0 }]]
+    }
   },
   "active": false,
   "settings": { "executionOrder": "v1" },
-  "tags": [{ "name": "Competitive Intelligence" }, { "name": "SignalGrid" }]
+  "meta": { "templateCredsSetupCompleted": true },
+  "tags": [{ "name": "Competitive Intelligence" }, { "name": "B2B" }, { "name": "SignalGrid" }]
 }

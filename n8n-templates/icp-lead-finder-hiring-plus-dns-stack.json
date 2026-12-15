@@ -2,27 +2,60 @@
   "name": "SignalGrid — ICP B2B Lead Finder (Live 7-ATS Hiring Surge + DNS Internal SaaS Filter)",
   "nodes": [
     {
+      "parameters": {
+        "content": "## ICP B2B Lead Finder (SignalGrid)\n\nFinds high-intent B2B target accounts that match **BOTH**:\n1. Active hiring keywords across 938+ live official ATS boards (e.g., `AI Engineer OR Machine Learning`)\n2. Authoritative DNS TXT/SPF verification for specific internal SaaS/AI tools (e.g., `requireTech: [\"OpenAI\"]`, `\"Anthropic Claude\"`, `\"Cursor\"`, `\"HubSpot\"`, or `\"Salesforce\"`)\n\n### Quick Setup (Zero Config)\n1. Click **Execute Workflow** to test immediately on the free public sandbox.\n2. Edit `query`, `requireTech`, and `minOpenRoles` in **Find High-Intent ICP Accounts**.\n3. *(Optional)* Set `SIGNALGRID_API_KEY` env var for Pro scale & Clay/CRM piping (guide: https://signalgrid-api.vercel.app/tools/clay-http-enrichment).",
+        "height": 330,
+        "width": 440,
+        "color": 4
+      },
+      "id": "sg-lead-note-1",
+      "name": "Sticky Note — ICP Finder Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [160, -100]
+    },
+    {
+      "parameters": {
+        "content": "## CRM / Clay / Slack Ready Rows\n\n**Split Ranked Accounts for CRM / Slack** turns the API array into one n8n item per matched company with:\n- `company`, `domain`, `leadScore`\n- `matchingRoles`, `totalOpenRoles`, `postedLast7d`\n- `aiVendors[]`, `emailProvider`, `dossierUrl`",
+        "height": 220,
+        "width": 360,
+        "color": 5
+      },
+      "id": "sg-lead-note-2",
+      "name": "Sticky Note — Output Schema",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [640, -100]
+    },
+    {
       "parameters": {},
       "id": "sg-lead-1",
-      "name": "Manual Trigger",
+      "name": "Manual Trigger (Run ICP Search)",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
-      "position": [220, 300]
+      "position": [220, 320]
     },
     {
       "parameters": {
         "method": "POST",
         "url": "https://signalgrid-api.vercel.app/api/v1/leads",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" },
+            { "name": "X-API-Key", "value": "={{ $env.SIGNALGRID_API_KEY || \"\" }}" }
+          ]
+        },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\"query\":\"AI Engineer OR Machine Learning\",\"requireTech\":[\"OpenAI\"],\"minOpenRoles\":10,\"enrichDnsStack\":true,\"maxResults\":8}",
+        "jsonBody": "{\n  \"query\": \"AI Engineer OR Machine Learning\",\n  \"requireTech\": [\"OpenAI\"],\n  \"minOpenRoles\": 10,\n  \"enrichDnsStack\": true,\n  \"maxResults\": 8\n}",
         "options": {}
       },
       "id": "sg-lead-2",
       "name": "Find High-Intent ICP Accounts",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [470, 300]
+      "position": [480, 320]
     },
     {
       "parameters": {
@@ -32,14 +65,19 @@
       "name": "Split Ranked Accounts for CRM / Slack",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [730, 300]
+      "position": [760, 320]
     }
   ],
   "connections": {
-    "Manual Trigger": { "main": [[{ "node": "Find High-Intent ICP Accounts", "type": "main", "index": 0 }]] },
-    "Find High-Intent ICP Accounts": { "main": [[{ "node": "Split Ranked Accounts for CRM / Slack", "type": "main", "index": 0 }]] }
+    "Manual Trigger (Run ICP Search)": {
+      "main": [[{ "node": "Find High-Intent ICP Accounts", "type": "main", "index": 0 }]]
+    },
+    "Find High-Intent ICP Accounts": {
+      "main": [[{ "node": "Split Ranked Accounts for CRM / Slack", "type": "main", "index": 0 }]]
+    }
   },
   "active": false,
   "settings": { "executionOrder": "v1" },
+  "meta": { "templateCredsSetupCompleted": true },
   "tags": [{ "name": "Lead Generation" }, { "name": "B2B" }, { "name": "SignalGrid" }]
 }

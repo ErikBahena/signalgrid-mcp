@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://signalgrid-api.vercel.app">
-    <img src="https://signalgrid-api.vercel.app/icon.svg" alt="SignalGrid Precision Telemetry Mark" width="76" height="76" />
+    <img src="https://raw.githubusercontent.com/ErikBahena/signalgrid-mcp/main/assets/logo-400x400.png" alt="SignalGrid Precision Telemetry Mark" width="76" height="76" />
   </a>
 </p>
 
@@ -15,7 +15,8 @@
   <a href="https://mcptry.com/servers/io.github.ErikBahena/signalgrid-mcp"><img src="https://mcptry.com/badge/io.github.ErikBahena/signalgrid-mcp" alt="mcptry 100/100" /></a>
   <a href="https://glama.ai/mcp/connectors/io.github.ErikBahena/signalgrid-mcp"><img src="https://glama.ai/mcp/connectors/io.github.ErikBahena/signalgrid-mcp/badges/score.svg" alt="SignalGrid MCP connector on Glama" /></a>
   <a href="https://signalgrid-api.vercel.app/docs"><img src="https://img.shields.io/badge/Docs-%2Fdocs-10b981?style=flat-square" alt="SignalGrid Docs" /></a>
-  <a href="https://signalgrid-api.vercel.app/research/2026-ai-saas-hiring-benchmark"><img src="https://img.shields.io/badge/Dec%202026%20Benchmark-N%3D100%20%2B%20938%20Boards-06b6d4?style=flat-square" alt="Dec 2026 Benchmark" /></a>
+  <a href="https://signalgrid-api.vercel.app/ai-index"><img src="https://img.shields.io/badge/Live%20AI%20Stack%20Index-637%20Companies-06b6d4?style=flat-square" alt="Live AI Stack Index (N=637)" /></a>
+  <a href="https://signalgrid-api.vercel.app/tools/clay-http-enrichment"><img src="https://img.shields.io/badge/Clay%20%26%20n8n-Copy--Paste%20Recipes-10b981?style=flat-square" alt="Clay & n8n Recipes" /></a>
 </p>
 
 **Zero-proxy Remote MCP Server (`100/100` verified on mcptry), REST API, TS/Python SDKs, and 6 n8n workflow templates** giving AI agents (Claude, Cursor, Windsurf, OpenAI Agents) and automation pipelines instant access to **8 live tools, 3 MCP resources, and 4 MCP prompts**:
@@ -33,7 +34,12 @@
 
 ## Quick Start (Remote Streamable HTTP MCP)
 
-Add this directly to **Claude Desktop**, **Cursor (`.cursor/mcp.json`)**, **Windsurf**, or **Claude Code** — works immediately on the free public sandbox (no key required), or add your SignalGrid API key for high-volume batch runs:
+Add this directly to **Claude Desktop**, **Cursor (`.cursor/mcp.json`)**, **Cline**, **Windsurf**, or **Claude Code** — works immediately on the free public sandbox (no key required), or add your SignalGrid API key (`X-API-Key`) for high-volume batch runs. Autonomous agents like Cline can also read [`llms-install.md`](./llms-install.md) or auto-detect [`.mcp.json`](./.mcp.json):
+
+```bash
+# Claude Code (one command)
+claude mcp add --transport http signalgrid https://signalgrid-api.vercel.app/api/mcp
+```
 
 ```json
 {
@@ -59,8 +65,10 @@ Explore SignalGrid's Glama listing at [glama.ai/mcp/connectors/io.github.ErikBah
 
 ---
 
-## Live Shareable B2B Dossiers, 2026 Benchmark & Comparisons
+## Live Shareable B2B Dossiers, AI Stack Index, Clay Recipes & Comparisons
 - **Web App, Hero Telemetry X-Ray & v2.1 Sandbox:** https://signalgrid-api.vercel.app
+- **Live Enterprise AI Stack Index (637 Tech Companies — Claude vs OpenAI vs Cursor):** https://signalgrid-api.vercel.app/ai-index
+- **Clay HTTP API Column & n8n Copy-Paste Recipes:** https://signalgrid-api.vercel.app/tools/clay-http-enrichment
 - **API Reference & Zero-Dep TypeScript/Python SDKs:** https://signalgrid-api.vercel.app/docs
 - **Head-to-Head Battlecards:** [Stripe vs Ramp](https://signalgrid-api.vercel.app/vs/stripe.com/ramp.com) · [OpenAI vs Anthropic](https://signalgrid-api.vercel.app/vs/openai.com/anthropic.com) · [Linear vs Figma](https://signalgrid-api.vercel.app/vs/linear.app/figma.com)
 - **December 2026 AI, SaaS Stack & ATS Benchmark (N=100 Top Tech Domains + 938 Boards):** https://signalgrid-api.vercel.app/research/2026-ai-saas-hiring-benchmark
@@ -85,7 +93,7 @@ Explore SignalGrid's Glama listing at [glama.ai/mcp/connectors/io.github.ErikBah
 - **Zero-Dependency SDKs:** [`sdk/signalgrid.ts`](./sdk/signalgrid.ts) (TypeScript / Node.js) · [`sdk/signalgrid.py`](./sdk/signalgrid.py) (Python stdlib)
 - **Developer Docs Hub:** https://signalgrid-api.vercel.app/docs
 - **Live Battlecards:** [Stripe vs Ramp](https://signalgrid-api.vercel.app/vs/stripe.com/ramp.com) · [OpenAI vs Anthropic](https://signalgrid-api.vercel.app/vs/openai.com/anthropic.com) · [Linear vs Figma](https://signalgrid-api.vercel.app/vs/linear.app/figma.com)
-- **n8n Templates ([`n8n-templates/`](./n8n-templates)):**
+- **n8n Creator Hub–Ready Templates ([`n8n-templates/`](./n8n-templates)) — with canvas Sticky Notes & zero hardcoded secrets:**
   - [`icp-lead-finder-hiring-plus-dns-stack.json`](./n8n-templates/icp-lead-finder-hiring-plus-dns-stack.json) — ICP Lead Finder (Live 7-ATS Hiring Surge + DNS Internal SaaS Filter)
   - [`competitor-battlecard-monitor.json`](./n8n-templates/competitor-battlecard-monitor.json) — Automated Competitive Battlecard Monitor (Stripe vs Ramp)
   - [`company-360-dossier-enrichment.json`](./n8n-templates/company-360-dossier-enrichment.json) — One-Call 360° B2B Account Dossier

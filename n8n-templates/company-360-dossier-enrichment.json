@@ -1,45 +1,83 @@
 {
-  "name": "SignalGrid — 360° B2B Account Dossier (DNS SaaS Stack + ATS Hiring + AEO + Verified Emails)",
+  "name": "SignalGrid — 360° B2B Account Dossier (DNS SaaS Stack + 7-ATS Hiring + AEO + Verified Emails)",
   "nodes": [
+    {
+      "parameters": {
+        "content": "## 360° B2B Account Dossier (SignalGrid)\n\nEnrich any B2B domain in a single HTTP request with:\n- **Authoritative DNS SaaS Stack** (130+ verified internal vendors: Anthropic Claude, OpenAI, Cursor, Slack, Okta, Salesforce, HubSpot, etc.)\n- **7-ATS Live Hiring Velocity** (Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee, Pinpoint)\n- **AEO / AI-Search Readiness Score** + website contact extraction\n- **EmailGuard Deliverability** on discovered emails\n\n### Quick Setup (Works Immediately)\n1. Click **Execute Workflow** — works out of the box on SignalGrid's free sandbox (no API key required).\n2. Swap `\"domain\": \"stripe.com\"` in the **Fetch 360° B2B Account Dossier** node (or connect a Webhook / CRM / Google Sheet trigger).\n3. *(Optional)* Set `SIGNALGRID_API_KEY` in n8n Environment Variables for higher rate limits (`sg_dev_*` free key or `sg_live_*` Pro key at https://signalgrid-api.vercel.app/tools/clay-http-enrichment).",
+        "height": 340,
+        "width": 440,
+        "color": 4
+      },
+      "id": "sg-note-overview-1",
+      "name": "Sticky Note — Overview & Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [160, -100]
+    },
+    {
+      "parameters": {
+        "content": "## Downstream Output Fields\n\nThe **Format Outbound Account Brief** node outputs a clean flat JSON object ready for **Slack**, **HubSpot**, **Salesforce**, **Airtable**, or **Google Sheets**:\n- `buyingIntentScore` (`0–100`) & `buyingIntentGrade`\n- `aiAdoptionLevel` & `internalSaasStack[]`\n- `openRoles` & `rolesLast7d`\n- `aeoScore` & `outboundAngles[]`\n- `verifiedEmails[]` & `shareableReport` URL",
+        "height": 240,
+        "width": 360,
+        "color": 5
+      },
+      "id": "sg-note-output-1",
+      "name": "Sticky Note — Output Schema",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [640, -100]
+    },
     {
       "parameters": {},
       "id": "sg-manual-1",
-      "name": "Manual Trigger",
+      "name": "Manual Trigger (Test Domain)",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
-      "position": [220, 300]
+      "position": [220, 320]
     },
     {
       "parameters": {
         "method": "POST",
         "url": "https://signalgrid-api.vercel.app/api/v1/dossier",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" },
+            { "name": "X-API-Key", "value": "={{ $env.SIGNALGRID_API_KEY || \"\" }}" }
+          ]
+        },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\"domain\":\"stripe.com\",\"includeMarkdown\":false,\"maxJobs\":8,\"verifyDiscoveredEmails\":true}",
+        "jsonBody": "{\n  \"domain\": \"stripe.com\",\n  \"includeMarkdown\": false,\n  \"maxJobs\": 8,\n  \"verifyDiscoveredEmails\": true\n}",
         "options": {}
       },
       "id": "sg-dossier-2",
-      "name": "Fetch 360° B2B Company Dossier",
+      "name": "Fetch 360° B2B Account Dossier",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [460, 300]
+      "position": [480, 320]
     },
     {
       "parameters": {
-        "jsCode": "const d = $input.first().json;\nreturn [{\n  json: {\n    company: d.company?.name,\n    domain: d.company?.domain,\n    buyingIntentScore: d.intelligence?.buyingIntentScore,\n    buyingIntentGrade: d.intelligence?.buyingIntentGrade,\n    aiAdoptionLevel: d.intelligence?.aiAdoptionLevel,\n    internalSaasStack: (d.saasStack?.internalDnsVendors || []).map(v => v.name),\n    openRoles: d.hiring?.signal?.totalOpenRoles || 0,\n    rolesLast7d: d.hiring?.signal?.postedLast7Days || 0,\n    aeoScore: d.website?.aeoScore,\n    outboundAngles: d.intelligence?.outboundAngles,\n    verifiedEmails: d.contacts?.verifiedEmails || [],\n    shareableReport: `https://signalgrid-api.vercel.app/dossier/${d.company?.domain}`\n  }\n}];"
+        "jsCode": "const d = $input.first().json;\nreturn [{\n  json: {\n    company: d.company?.name || d.company?.domain,\n    domain: d.company?.domain,\n    buyingIntentScore: d.intelligence?.buyingIntentScore ?? null,\n    buyingIntentGrade: d.intelligence?.buyingIntentGrade ?? null,\n    aiAdoptionLevel: d.intelligence?.aiAdoptionLevel ?? null,\n    internalSaasStack: (d.saasStack?.internalDnsVendors || []).map(v => v.name),\n    openRoles: d.hiring?.signal?.totalOpenRoles || 0,\n    rolesLast7d: d.hiring?.signal?.postedLast7Days || 0,\n    aeoScore: d.website?.aeoScore ?? null,\n    outboundAngles: d.intelligence?.outboundAngles || [],\n    verifiedEmails: d.contacts?.verifiedEmails || [],\n    shareableReport: `https://signalgrid-api.vercel.app/dossier/${d.company?.domain}`\n  }\n}];"
       },
       "id": "sg-format-3",
       "name": "Format Outbound Account Brief",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [720, 300]
+      "position": [760, 320]
     }
   ],
   "connections": {
-    "Manual Trigger": { "main": [[{ "node": "Fetch 360° B2B Company Dossier", "type": "main", "index": 0 }]] },
-    "Fetch 360° B2B Company Dossier": { "main": [[{ "node": "Format Outbound Account Brief", "type": "main", "index": 0 }]] }
+    "Manual Trigger (Test Domain)": {
+      "main": [[{ "node": "Fetch 360° B2B Account Dossier", "type": "main", "index": 0 }]]
+    },
+    "Fetch 360° B2B Account Dossier": {
+      "main": [[{ "node": "Format Outbound Account Brief", "type": "main", "index": 0 }]]
+    }
   },
   "active": false,
   "settings": { "executionOrder": "v1" },
+  "meta": { "templateCredsSetupCompleted": true },
   "tags": [{ "name": "B2B Enrichment" }, { "name": "Sales" }, { "name": "SignalGrid" }]
 }

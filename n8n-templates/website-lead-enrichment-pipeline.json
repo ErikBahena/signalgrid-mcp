@@ -1,13 +1,39 @@
 {
-  "name": "SignalGrid: Domain -> Contacts + Tech Stack + Verified Emails Pipeline",
+  "name": "SignalGrid — Website Lead Enrichment + AEO Audit + EmailGuard Deliverability Pipeline",
   "nodes": [
+    {
+      "parameters": {
+        "content": "## Website → Contacts, AEO Audit & Email Verification Pipeline (SignalGrid)\n\nZero-proxy HTTP-first pipeline that:\n1. Extracts clean LLM Markdown, public emails, social handles, frontend stack & AEO score via `/api/v1/extract`\n2. Collects every discovered email address across target URLs\n3. Validates deliverability via `/api/v1/verify-email` (RFC syntax, 11,098 disposable domains, live MX/SPF/DMARC, exact ESP & Proofpoint/Mimecast detection)\n\n### Quick Setup (Zero Config)\n1. Click **Execute Workflow** to test immediately on `linear.app` & `stripe.com` using the free public sandbox.\n2. Replace `urls` in **Extract Website Contacts & AEO Audit** with your lead list.\n3. *(Optional)* Set `SIGNALGRID_API_KEY` env var to unlock up to 500 emails/call (free dev key or Pro at https://signalgrid-api.vercel.app/tools/clay-http-enrichment).",
+        "height": 340,
+        "width": 460,
+        "color": 4
+      },
+      "id": "sg-web-note-1",
+      "name": "Sticky Note — Pipeline Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [160, -100]
+    },
+    {
+      "parameters": {
+        "content": "## EmailGuard Verification Output\n\nEach verified email returns:\n- `verdict` (`deliverable`, `risky`, `undeliverable`)\n- `qualityScore` (`0–100`)\n- `esp` (Google Workspace, Microsoft 365, Proofpoint, Mimecast)\n- `isDisposable`, `isRoleAccount`, `hasMx`, `hasDmarc`\n\nFilter on `verdict === 'deliverable'` before sending to Instantly, Smartlead, or HubSpot.",
+        "height": 240,
+        "width": 380,
+        "color": 5
+      },
+      "id": "sg-web-note-2",
+      "name": "Sticky Note — EmailGuard Output",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [680, -100]
+    },
     {
       "parameters": {},
       "id": "manual-1",
-      "name": "Manual Trigger",
+      "name": "Manual Trigger (Run Lead Pipeline)",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
-      "position": [200, 300]
+      "position": [200, 320]
     },
     {
       "parameters": {
@@ -17,28 +43,29 @@
         "headerParameters": {
           "parameters": [
             { "name": "Content-Type", "value": "application/json" },
-            { "name": "Authorization", "value": "Bearer {{$env.SIGNALGRID_API_KEY}}" }
+            { "name": "X-API-Key", "value": "={{ $env.SIGNALGRID_API_KEY || \"\" }}" }
           ]
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"urls\": [\"https://linear.app\", \"https://stripe.com\"],\n  \"mode\": \"lead_enrichment\",\n  \"maxPagesPerDomain\": 3,\n  \"includeAeoAudit\": true\n}"
+        "jsonBody": "{\n  \"urls\": [\"https://linear.app\", \"https://stripe.com\"],\n  \"mode\": \"lead_enrichment\",\n  \"maxPagesPerDomain\": 3,\n  \"includeAeoAudit\": true\n}",
+        "options": {}
       },
       "id": "extract-1",
-      "name": "FastWeb Extract Contacts & Tech",
+      "name": "Extract Website Contacts & AEO Audit",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [440, 300]
+      "position": [460, 320]
     },
     {
       "parameters": {
-        "jsCode": "const rows = $input.first().json.results || [];\nconst emails = rows.flatMap(r => (r.emails || []).map(e => e.email));\nreturn [{ json: { emails, enrichedDomains: rows } }];"
+        "jsCode": "const rows = $input.first().json.results || [];\nconst emails = [...new Set(rows.flatMap(r => (r.emails || []).map(e => e.email).filter(Boolean)))];\nreturn [{ json: { emails, enrichedDomains: rows } }];"
       },
       "id": "collect-emails",
-      "name": "Collect Extracted Emails",
+      "name": "Deduplicate Discovered Emails",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [680, 300]
+      "position": [720, 320]
     },
     {
       "parameters": {
@@ -48,25 +75,34 @@
         "headerParameters": {
           "parameters": [
             { "name": "Content-Type", "value": "application/json" },
-            { "name": "Authorization", "value": "Bearer {{$env.SIGNALGRID_API_KEY}}" }
+            { "name": "X-API-Key", "value": "={{ $env.SIGNALGRID_API_KEY || \"\" }}" }
           ]
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ emails: $json.emails }) }}"
+        "jsonBody": "={{ JSON.stringify({ emails: $json.emails.length ? $json.emails : ['hello@linear.app'] }) }}",
+        "options": {}
       },
       "id": "verify-1",
       "name": "EmailGuard Verify Deliverability",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [920, 300]
+      "position": [980, 320]
     }
   ],
   "connections": {
-    "Manual Trigger": { "main": [[{ "node": "FastWeb Extract Contacts & Tech", "type": "main", "index": 0 }]] },
-    "FastWeb Extract Contacts & Tech": { "main": [[{ "node": "Collect Extracted Emails", "type": "main", "index": 0 }]] },
-    "Collect Extracted Emails": { "main": [[{ "node": "EmailGuard Verify Deliverability", "type": "main", "index": 0 }]] }
+    "Manual Trigger (Run Lead Pipeline)": {
+      "main": [[{ "node": "Extract Website Contacts & AEO Audit", "type": "main", "index": 0 }]]
+    },
+    "Extract Website Contacts & AEO Audit": {
+      "main": [[{ "node": "Deduplicate Discovered Emails", "type": "main", "index": 0 }]]
+    },
+    "Deduplicate Discovered Emails": {
+      "main": [[{ "node": "EmailGuard Verify Deliverability", "type": "main", "index": 0 }]]
+    }
   },
   "active": false,
-  "settings": {}
+  "settings": { "executionOrder": "v1" },
+  "meta": { "templateCredsSetupCompleted": true },
+  "tags": [{ "name": "Lead Enrichment" }, { "name": "Email Verification" }, { "name": "SignalGrid" }]
 }

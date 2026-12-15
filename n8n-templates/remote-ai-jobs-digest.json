@@ -1,13 +1,43 @@
 {
-  "name": "SignalGrid: Fresh High-Salary Remote AI Jobs Feed",
+  "name": "SignalGrid — Fresh $150k+ Remote AI & Engineering Jobs Digest (7 Official ATS APIs)",
   "nodes": [
     {
-      "parameters": { "rule": { "interval": [{ "field": "hours", "hoursInterval": 12 }] } },
+      "parameters": {
+        "content": "## Fresh High-Salary Remote AI Jobs Digest (SignalGrid)\n\nPulls verified, live job listings directly from **7 official ATS APIs** (Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee, Pinpoint) — filtered by remote workplace, `$150k+` disclosed salary, and posted in the last 7 days.\n\n### Quick Setup\n1. Works immediately on the free SignalGrid sandbox (`maxResults` capped at 25 without an API key).\n2. Adjust `query`, `workplaceType`, `minSalaryUsd`, or `postedWithinDays` in **Search Live Official ATS Jobs**.\n3. *(Optional)* Set `SIGNALGRID_API_KEY` env var for full 50–2,000 result batches.\n4. Pipe **Format Jobs for Digest** into Slack, Discord, Telegram, Email, or Notion.",
+        "height": 320,
+        "width": 440,
+        "color": 4
+      },
+      "id": "sg-jobs-note-1",
+      "name": "Sticky Note — Jobs Digest Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [160, -100]
+    },
+    {
+      "parameters": {
+        "content": "## Output Item Structure\n\n**Format Jobs for Digest** splits each matching role into its own n8n item with `company`, `title`, `location`, `workplaceType`, `salaryRange`, `atsProvider`, `postedAt`, and direct `applyUrl`.",
+        "height": 200,
+        "width": 360,
+        "color": 5
+      },
+      "id": "sg-jobs-note-2",
+      "name": "Sticky Note — Output Fields",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [640, -100]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "hoursInterval": 12 }]
+        }
+      },
       "id": "sched-jobs",
-      "name": "Every 12 Hours",
+      "name": "Every 12 Hours Schedule",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
-      "position": [220, 300]
+      "position": [220, 320]
     },
     {
       "parameters": {
@@ -17,23 +47,41 @@
         "headerParameters": {
           "parameters": [
             { "name": "Content-Type", "value": "application/json" },
-            { "name": "Authorization", "value": "Bearer {{$env.SIGNALGRID_API_KEY}}" }
+            { "name": "X-API-Key", "value": "={{ $env.SIGNALGRID_API_KEY || \"\" }}" }
           ]
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"mode\": \"search_jobs\",\n  \"query\": \"AI Engineer OR LLM OR Machine Learning\",\n  \"workplaceType\": \"remote\",\n  \"minSalaryUsd\": 150000,\n  \"postedWithinDays\": 7,\n  \"maxResults\": 50\n}"
+        "jsonBody": "{\n  \"mode\": \"search_jobs\",\n  \"query\": \"AI Engineer OR LLM OR Machine Learning\",\n  \"workplaceType\": \"remote\",\n  \"minSalaryUsd\": 150000,\n  \"postedWithinDays\": 7,\n  \"maxResults\": 25\n}",
+        "options": {}
       },
       "id": "fetch-jobs",
-      "name": "Search Live ATS Jobs",
+      "name": "Search Live Official ATS Jobs",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [480, 300]
+      "position": [480, 320]
+    },
+    {
+      "parameters": {
+        "jsCode": "const jobs = $input.first().json.results || [];\nreturn jobs.map(j => ({\n  json: {\n    company: j.companyName || j.company,\n    title: j.title,\n    location: j.location,\n    workplaceType: j.workplaceType,\n    salaryRange: j.salaryMinUsd ? `$${Math.round(j.salaryMinUsd / 1000)}k–$${Math.round((j.salaryMaxUsd || j.salaryMinUsd) / 1000)}k` : null,\n    atsProvider: j.ats,\n    postedAt: j.postedAt,\n    applyUrl: j.url\n  }\n}));"
+      },
+      "id": "format-jobs",
+      "name": "Format Jobs for Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [760, 320]
     }
   ],
   "connections": {
-    "Every 12 Hours": { "main": [[{ "node": "Search Live ATS Jobs", "type": "main", "index": 0 }]] }
+    "Every 12 Hours Schedule": {
+      "main": [[{ "node": "Search Live Official ATS Jobs", "type": "main", "index": 0 }]]
+    },
+    "Search Live Official ATS Jobs": {
+      "main": [[{ "node": "Format Jobs for Digest", "type": "main", "index": 0 }]]
+    }
   },
   "active": false,
-  "settings": {}
+  "settings": { "executionOrder": "v1" },
+  "meta": { "templateCredsSetupCompleted": true },
+  "tags": [{ "name": "Jobs" }, { "name": "AI" }, { "name": "SignalGrid" }]
 }
