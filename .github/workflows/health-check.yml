@@ -7,11 +7,14 @@ on:
   push:
     branches: ["main"]
 
+permissions:
+  contents: read
+
 jobs:
   smoke-test:
     runs-on: ubuntu-latest
     steps:
-      - name: Verify SignalGrid Production API & MCP Server
+      - name: Verify SignalGrid Production API & MCP Server (v2.2)
         run: |
           set -euo pipefail
           node -e '
@@ -19,7 +22,7 @@ jobs:
           (async () => {
             const health = await fetch(`${BASE}/api/health`).then(r => r.json());
             const compCount = health.verifiedCompanies ?? health.directory?.verifiedCompanies ?? 0;
-            if (!health.ok || compCount < 900) throw new Error("Health check failed: " + JSON.stringify(health));
+            if (!health.ok || compCount < 3500) throw new Error("Health check failed: " + JSON.stringify(health));
 
             const mcpInit = await fetch(`${BASE}/api/mcp`, {
               method: "POST",
@@ -33,21 +36,36 @@ jobs:
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} })
             }).then(r => r.json());
-            if ((mcpTools.result?.tools?.length || 0) < 8) throw new Error("MCP tools/list failed");
+            const toolNames = (mcpTools.result?.tools || []).map(t => t.name);
+            if (toolNames.length < 9 || !toolNames.includes("detect_company_changes")) {
+              throw new Error("MCP tools/list failed: " + JSON.stringify(toolNames));
+            }
 
             const techRes = await fetch(`${BASE}/api/v1/tech-stack?domain=stripe.com`).then(r => r.json());
-            if (!techRes.result?.hasMcpDnsRecord) throw new Error("DNS tech-stack check failed");
+            if (!techRes.result?.hasMcpDnsRecord || !(techRes.result?.activeInfraVendors?.length > 0)) {
+              throw new Error("DNS X-Ray v3 tech-stack check failed: " + JSON.stringify(techRes));
+            }
+
+            const diffRes = await fetch(`${BASE}/api/v1/diff?domain=cursor.com`).then(r => r.json());
+            if (!diffRes.meta?.domain || !diffRes.snapshotForNextRun) {
+              throw new Error("Radar diff check failed: " + JSON.stringify(diffRes));
+            }
 
             const emailRes = await fetch(`${BASE}/api/v1/verify-email`, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ emails: ["patrick@stripe.com", "test@mailinator.com"] })
             }).then(r => r.json());
-            if (emailRes.meta?.deliverable !== 1 || emailRes.meta?.undeliverable !== 1) throw new Error("Email check failed");
+            const validDomainCount = (emailRes.meta?.domainValid || 0) + (emailRes.meta?.deliverable || 0);
+            if (validDomainCount !== 1 || emailRes.meta?.undeliverable !== 1) {
+              throw new Error("Email hygiene check failed: " + JSON.stringify(emailRes.meta));
+            }
 
-            console.log("ALL LIVE SIGNALGRID v2.1 CHECKS PASSED!", {
+            console.log("ALL LIVE SIGNALGRID v2.2 CHECKS PASSED!", {
               companies: compCount,
-              tools: mcpTools.result.tools.map(t => t.name)
+              tools: toolNames,
+              stripeActiveInfra: techRes.result.activeInfraVendors.length,
+              emailMeta: emailRes.meta
             });
           })();
           '
